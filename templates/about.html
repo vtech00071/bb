@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biometric System - About</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="main-header">
+        <nav class="navbar">
+            <a href="{{ url_for('home') }}" class="nav-logo">Biometric System</a>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('verify') }}" class="nav-link">Verify</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('about') }}" class="nav-link active">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url_for('register') }}" class="nav-link">Register</a>
+                </li>
+            </ul>
+            
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span classB="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="verification-container" style="text-align: left; max-width: 800px;">
+            <h1>About This Project</h1>
+            
+            <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">
+                This project is a simulation of a multimodal biometric system.
+            </p>
+            
+            <p style="color: #555; line-height: 1.7;">
+                The purpose of this web application is to demonstrate the user interface (UI) and user experience (UX) of a modern identification system. It uses image uploads to represent face and fingerprint verification.
+            </p>
+            
+            <h2 style="font-family: 'Poppins', sans-serif; margin-top: 2rem; margin-bottom: 1rem;">
+                How It Works
+            </h2>
+            
+            <p style="color: #555; line-height: 1.7;">
+                Instead of using complex artificial intelligence to analyze the biometric data within the images, this prototype uses a simple verification method. When a user registers (a feature we can add later), the system stores a reference to their images. When they try to "verify," the system simply checks if the newly uploaded image file matches the stored one.
+            </p>
+            
+            <h3 style="font-family: 'Poppins', sans-serif; margin-top: 2rem; margin-bottom: 1rem;">
+                Technologies Used:
+            </h3>
+            
+            <ul style="list-style-type: disc; margin-left: 2rem; color: #555; line-height: 1.7;">
+                <li><strong>Backend:</strong> Flask (Python)</li>
+                <li><strong>Frontend:</strong> HTML, CSS, and Vanilla JavaScript</li>
+                <li><strong>Database:</strong> SQLite (for storing user/image references)</li>
+            </ul>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Biometric Prototype Project</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
